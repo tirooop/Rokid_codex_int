@@ -1,0 +1,29 @@
+{
+  "name": "Codex Glasses",
+  "version": "1.0.0",
+  "displayName": "Codex 眼镜助手",
+  "description": "通过眼镜与 Codex AI 助手语音交互",
+  "icon": {
+    "android": {
+      "adaptive": {
+        "foreground": "public/icon-foreground.png",
+        "background": "public/icon-background.png"
+      }
+    }
+  },
+  "permissions": [
+    "INTERNET",
+    "ACCESS_NETWORK_STATE",
+    "RECORD_AUDIO",
+    "MODIFY_AUDIO_SETTINGS",
+    "VIBRATE",
+    "WAKE_LOCK",
+    "FOREGROUND_SERVICE",
+    "ACCESS_WIFI_STATE"
+  ],
+  "features": {
+    "voice_input": true,
+    "voice_output": true,
+    "tailscale_connection": true
+  }
+}

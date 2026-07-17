@@ -1,0 +1,10 @@
+node_modules/
+dist/
+www/
+android/
+ios/
+*.zip
+.DS_Store
+.env
+.env.local
+capacitor.config.ts

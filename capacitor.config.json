@@ -1,0 +1,26 @@
+{
+  "app_id": "com.codex.glasses",
+  "app_name": "Codex Glasses",
+  "web_dir": "dist",
+  "bundled_web_runtime": true,
+  "server": {
+    "hostname": "0.0.0.0",
+    "ios_scheme": "https",
+    "android_scheme": "https",
+    "csp_config": "default-src 'self' data: https: ws: wss: http://100.* http://*.local http://localhost:*; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' http://* https://* ws://* wss://*; img-src 'self' data: https: blob:"
+  },
+  "plugins": {
+    "Speech": {
+      "concurrent": true,
+      "listen英语": true
+    },
+    "TextToSpeech": {
+      "lang": "zh-CN",
+      "rate": 1,
+      "pitch": 1
+    }
+  },
+  "appId": "com.codex.glasses",
+  "appName": "Codex Glasses",
+  "webDir": "dist"
+}

@@ -1,0 +1,161 @@
+/* HUD 眼镜端样式 - 参考 Rokid Lyrics 设计 */
+
+:root {
+  /* 颜色 - 参考 LyricsHudView */
+  --hud-primary: #ffe7a3;      /* 主文字: 金黄色 */
+  --hud-secondary: #d5bb7a;    /* 次级文字 */
+  --hud-dim: #a48b59;         /* 暗淡文字 */
+  --hud-bg: rgba(0, 0, 0, 0.4); /* 半透明背景 */
+  --hud-border: rgba(255, 255, 255, 0.1);
+  
+  /* 字体 */
+  --font-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
+  --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* 尺寸 */
+  --text-title: 18px;
+  --text-body: 24px;
+  --text-secondary: 18px;
+  --text-small: 11px;
+  --text-hint: 14px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: var(--font-mono);
+  color: #ffffff;
+}
+
+/* 应用容器 */
+.view-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+/* 文本阴影 - 增加可读性 */
+.shadow-text {
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+}
+
+/* 金色文字 */
+.text-primary {
+  color: var(--hud-primary);
+}
+
+/* 次级文字 */
+.text-secondary {
+  color: var(--hud-secondary);
+}
+
+/* 暗淡文字 */
+.text-dim {
+  color: var(--hud-dim);
+}
+
+/* 按钮基础样式 */
+.hud-button {
+  font-family: var(--font-mono);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--hud-border);
+  border-radius: 8px;
+  color: var(--hud-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.hud-button:active {
+  background: rgba(255, 231, 163, 0.2);
+  border-color: var(--hud-primary);
+}
+
+/* 主按钮 */
+.hud-button-primary {
+  background: var(--hud-primary);
+  color: #000000;
+  border-color: var(--hud-primary);
+}
+
+.hud-button-primary:active {
+  background: var(--hud-secondary);
+}
+
+/* 输入框 */
+.hud-input {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--hud-border);
+  border-radius: 8px;
+  color: #ffffff;
+  outline: none;
+  padding: 14px 16px;
+}
+
+.hud-input:focus {
+  border-color: var(--hud-primary);
+}
+
+.hud-input::placeholder {
+  color: #606060;
+}
+
+/* 状态指示器 */
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-small);
+  color: #ff6466;
+}
+
+.status-indicator.connected {
+  color: var(--hud-primary);
+}
+
+.status-indicator .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* 动画 */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-pulse {
+  animation: pulse 2s infinite;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease;
+}
+
+/* 滚动条隐藏 */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
